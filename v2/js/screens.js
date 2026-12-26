@@ -681,6 +681,19 @@ export function createScreens(A) {
         signOut));
   }
 
+  function themeToggle(p) {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const sw = h('button', { type: 'button', class: 'tsw' + (isDark ? ' on' : ''), role: 'switch', 'aria-checked': String(isDark), 'aria-label': 'Dark mode', 'data-testid': 'theme-switch' }, h('i'));
+    sw.onclick = () => {
+      const goDark = !sw.classList.contains('on');
+      sw.classList.toggle('on', goDark); sw.setAttribute('aria-checked', String(goDark));
+      setTimeout(() => { store.setPrefs({ theme: goDark ? 'dark' : 'light' }); A.applyTheme(); A.render(); A.reloadIfBarStale(); }, 220);
+    };
+    const auto = p.theme === 'auto' || !p.theme;
+    const autoBtn = h('button', { type: 'button', class: 'tsauto', 'data-testid': 'theme-auto', disabled: auto }, auto ? 'Matching your phone' : 'Match my phone instead');
+    autoBtn.onclick = () => { store.setPrefs({ theme: 'auto' }); A.applyTheme(); A.render(); A.reloadIfBarStale(); };
+    return h('div', { class: 'tsbox' }, h('div', { class: 'tsrow' }, h('span', null, 'Light'), sw, h('span', null, 'Dark')), autoBtn);
+  }
   function settings() {
     const s = store.shared, p = store.prefs;
     const cd = s.calDefaults, nd = s.ntfDefaults;
@@ -705,7 +718,7 @@ export function createScreens(A) {
       hdr({ eyebrow: 'PREFERENCES', title: 'Settings', subtitle: 'Make HomeKeeper yours' }),
       accountCard(),
       Card('Appearance', 'Light, dark, or match your phone',
-        Segmented([{ value: 'auto', label: 'Auto' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }], p.theme, (v) => { store.setPrefs({ theme: v }); A.applyTheme(); A.render(); A.reloadIfBarStale(); }),
+        themeToggle(p),
           h('div', { class: 'label inline' }, 'Look'),
           h('div', { class: 'look-opts', 'data-testid': 'look-opts' }, Object.entries(LOOKS).map(([k, l]) => h('button', { class: 'look-opt' + (lookKey(p.look) === k ? ' on' : ''), 'aria-pressed': lookKey(p.look) === k, 'data-testid': 'look-' + k, onclick: () => { store.setPrefs({ look: k }); A.applyTheme(); A.render(); A.reloadIfBarStale(); } }, h('span', { class: 'look-dot', style: 'background:' + l.dot + ';box-shadow:inset 0 0 0 6px ' + l.dotBg }), h('span', null, l.label)))),
           lookKey(p.look) === 'onyx' ? h('div', { class: 'hint left', 'data-testid': 'onyx-note' }, 'Onyx is always dark, so Light is paused while it is on.') : null,

@@ -452,3 +452,13 @@ button.budget-watch { width: 100%; text-align: left; font: inherit; cursor: poin
 
 
 @media (prefers-reduced-motion: reduce) { :root[data-look="neu"] * { transition: none !important; } }
+
+/* Light/dark toggle (Settings > Appearance) */
+.tsbox{margin-bottom:12px}
+.tsrow{display:flex;align-items:center;justify-content:center;gap:14px;font-size:14px;font-weight:600;color:var(--muted-fg);min-height:48px}
+.tsw{position:relative;width:62px;height:34px;border-radius:17px;background:#8d9388;box-shadow:inset 0 2px 5px rgba(0,0,0,.35),0 0 0 2px var(--border);transition:background .22s;padding:0}
+.tsw.on{background:var(--primary)}
+.tsw i{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:repeating-linear-gradient(45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),radial-gradient(circle at 35% 30%,#fff,#dcd8d0);box-shadow:0 0 0 2px #efece6,0 2px 5px rgba(0,0,0,.4);transition:transform .22s cubic-bezier(.3,1.3,.5,1)}
+.tsw.on i{transform:translateX(28px)}
+.tsw:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.tsauto{display:block;margin:6px auto 0;min-height:44px;padding:0 14px;font-size:13px;font-weight:600;color:var(--muted-fg);border-radius:10px}
